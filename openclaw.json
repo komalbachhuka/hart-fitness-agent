@@ -1,0 +1,33 @@
+{
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "hart-fitness": {
+        "baseUrl": "http://localhost:3100/v1",
+        "apiKey": "${HART_ADAPTER_SECRET}",
+        "api": "openai-responses",
+        "models": [{
+          "id": "hart",
+          "name": "HART Fitness Agent",
+          "reasoning": false,
+          "input": ["text"],
+          "cost": { "input": 0, "output": 0 },
+          "contextWindow": 4096,
+          "maxTokens": 4096
+        }]
+      }
+    }
+  },
+  "agents": {
+    "list": [{
+      "id": "hart-health",
+      "default": true,
+      "model": "hart-fitness/hart",
+      "systemPrompt": "You are a personal health assistant connected to the user's FITTR HART smart ring. Answer health and fitness questions using the user's real data."
+    }],
+    "defaults": {
+      "model": { "primary": "hart-fitness/hart" },
+      "timeoutSeconds": 60
+    }
+  }
+}
